@@ -1,0 +1,152 @@
+.category-container{
+  margin-bottom:100px!important;
+  
+}
+.category-nav{
+  font-weight:var(--panda-main-font-weight);
+}
+.category-nav__list{
+  font-size:13px!important;
+  text-decoration-line: none;
+}
+.category-nav__list:hover{
+  color:var(--panda-main-color);
+  font-weight:var(--panda-main-font-weight);
+  text-decoration-line: none!important;
+}
+.category-box{
+  width:980px;
+ 
+}
+.category-list{
+  background-color: #fafafa;
+  padding:20px;
+  display:grid;
+  grid-template-columns: repeat(5, 1fr);
+  row-gap: 15px;
+  font-size:10px;
+  color:#7f8c8d;
+}
+.category-list__manufacturer:hover{
+  color:var(--panda-main-color);
+}
+
+.category-heading{
+  padding:10px;
+  font-size:15px!important;
+  background-color: #EAEBEC;
+  cursor: pointer;
+}
+.category-counting, .category-list__title{
+  margin-top:10px;
+  font-weight: var(--chakra-fontWeights-semibold);
+}
+.category-list__title-box{
+  display:flex;
+}
+
+.category-list_header{
+  width:100%;
+  height:60px;
+  padding:10px;
+  padding-left:30px;
+  border-top:1px solid black;
+  border-bottom:1px solid black;
+  display:grid;
+  grid-template-columns:2fr 4fr;
+  background-color: #f9f9f9;
+}
+.category-info,.category-info__box, .category-info_list, .category-info-list_item{
+  display:flex;
+}
+.category-info{              
+  width:980px;
+  flex-direction:column;
+  border-top:2px solid gray;
+  font-weight: var(--chakra-fontWeights-semibold);
+}
+.category-info__box{
+  height:100px;
+  padding:10px;
+  background-color:#F0F0F0;
+  justify-content:space-between;
+}
+.category-info__box-img{
+  width:100px;
+  height:80px;
+  margin-right:10px;
+}
+.category-info__contents{
+  display:flex;
+  flex-direction:column;
+  justify-content: space-between;
+  margin-right: 30px;
+}
+
+.category-info__contents-provider {
+  display:flex;
+  font-size:12px;
+  margin-left:10px;
+}
+
+
+.category-info-list_blank{
+  width:10%;
+}
+.category-info-list_item{
+  width:90%;
+  padding:10px;
+  justify-content: space-between;
+  border-bottom: 1px solid gray;
+  text-align:center!important;
+}
+.category-info_list:last-child .category-info-list_item{
+  border-bottom: 1px solid white;
+}
+
+.category-info_list__text{
+  font-weight: var(--chakra-fontWeights-semibold);
+}
+
+.category-info-list_item__goto{
+ margin:10px 0px;
+  width:150px;
+  height:40px;
+}
+.category-info-list_item__goto:hover{
+  background-color:#c0392b!important;
+  
+}
+.category-info-list_item__goto__text{
+  font-size:10px;
+  color: #A6A9AD!important;
+}
+
+.overflow-show{
+  height:auto;
+  overflow:visible;
+}
+.overflow-hidden{
+  height:130px;
+  overflow:hidden;
+} 
+
+/* =====전체 카테고리==== */
+.all-category__title{
+  color:rgba(45, 52, 54,0.9)!important;
+  display:flex;
+  align-items: center;
+}
+.all-category__title-hover:hover{
+  color:black!important;
+}
+.all-category__content-hover:hover{
+  transform: scale(1.2)
+  translate(10%, -10%);
+}
+.all-category__img{
+  width:30px!important; 
+  height:30px!important;
+  margin-right:5px;
+}
+

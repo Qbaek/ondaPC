@@ -1,0 +1,60 @@
+.req-password__base {
+  width: 100%;
+  height: 570px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 50px;
+}
+.req-password__title {
+  font-size: 24px;
+  font-weight: 400;
+  margin-bottom: 30px;
+}
+
+.req-password__title_en {
+  font-size: 24px;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.req-password__title_ex {
+  margin-bottom: 30px;
+  font-size: 13.5px;
+}
+.req-password__box {
+  height: 250px;
+  width: 50%;
+  border: 1px solid #ededed;
+  border-radius: 5px;
+}
+.req-password__input,
+.req-password__btn {
+  width: 300px !important;
+  margin-top: 10px;
+}
+
+.register_btn {
+  background-color: #3182ce !important;
+  color: white;
+}
+.req-password__btn {
+  background-color: #3182ce !important;
+  color: white;
+}
+.req-password__btn:hover,
+.register_btn:hover {
+  background-color: #2e4053 !important;
+}
+
+.border-red {
+  border: 2px solid red !important;
+}
+
+/* tablet 세로 */
+@media (max-width: 768px) {
+  .req-password__box {
+    width: 90%;
+  }
+}

@@ -1,0 +1,365 @@
+import { Box, Input, Flex, Button } from "@chakra-ui/react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
+import ReactSelect from "react-select";
+import countryList from "react-select-country-list";
+import BaseLayout from "../../../components/base_layout_global";
+import { SetToken, GetCookie } from "../../../provider/common";
+import { authLogin, decodeTokenParameter } from "../../../provider/auth";
+import Swal from "sweetalert2";
+export default function Home() {
+  //회원명
+  const [buyerName, setBuyerName] = useState("");
+  //업체명
+  const [companyName, setCompanyName] = useState("");
+  // 연락처
+  const [companyNumber, setCompanyNumber] = useState("");
+  // 이메일
+  const [companyMail, setCompanyMail] = useState("");
+  // 비밀번호
+  const [buyerPassword, setBuyerPassword] = useState("");
+  // 비밀번호
+  const [buyerPasswodConfirm, setBuyerPasswordConfirm] = useState("");
+  // 국가 코드 선택
+  const countryOptions = useMemo(() => countryList().getData(), []);
+  const [countryValue, setCountryValue] = useState("");
+
+  const customStyles = {
+    control: (provided) => ({
+      ...provided,
+      width: 280, // Select 박스의 너비를 300px로 설정
+      border: "1px solid #333", // 컨트롤의 테두리를 설정
+    }),
+    option: (provided, state) => ({
+      ...provided,
+      color: state.isDisabled ? "gray" : "black", // 비활성화된 옵션은 회색, 활성화된 옵션은 검정색으로 설정
+      fontWeight: state.isDisabled ? "bold" : "normal", // 비활성화된 옵션의 글자를 굵게 표시
+    }),
+  };
+  // 데이터 담기
+  const [data, setData] = useState({
+    member_id: "",
+    buyer_name: "",
+    company_name: "",
+    email: "",
+    phone: "",
+    buyer_password_origin: "",
+    buyer_password: "",
+    buyer_password_confirm: "",
+    isHashed: false,
+  });
+
+  //업체명
+  const handleBuyerName = useCallback((e) => {
+    data.buyer_name = e.target.value;
+    setBuyerName(e.target.value);
+    setData(data);
+  });
+
+  const handleCompanyName = useCallback((e) => {
+    data.company_name = e.target.value;
+    setCompanyName(e.target.value);
+    setData(data);
+  });
+
+  //연락처
+  const handleCompanyNumber = useCallback((e) => {
+    data.phone = e.target.value;
+    setCompanyNumber(e.target.value);
+    setData(data);
+  });
+
+  //이메일
+  const handleCompanyMail = useCallback((e) => {
+    data.email = e.target.value;
+    setCompanyMail(e.target.value);
+    setData(data);
+  });
+
+  // 비밀번호
+  const hanldeBuyerPassword = useCallback((e) => {
+    data.buyer_password = e.target.value;
+    setBuyerPassword(e.target.value);
+    setData(data);
+  });
+  // 비밀번호 확인
+  const hanldeBuyerPasswordConfirm = useCallback((e) => {
+    data.buyer_password_confirm = e.target.value;
+    setBuyerPasswordConfirm(e.target.value);
+    setData(data);
+  });
+
+  // 연락처 문자 체크
+  const handleNumberCheck = useCallback((e) => {
+    const special = /[\s\{\}\[\]\/?.,;:|\)*~`!^\_+<>@\#$%&\\\=\(\'\"]/g;
+    const character = /[a-z|ㄱ-ㅎ|ㅏ-ㅣ|가-힣]/g;
+    const ele = e.target;
+
+    if (special.test(ele.value)) {
+      ele.value = ele.value.replace(special, "");
+      Swal.fire("Special characters are not allowed.");
+    } else if (character.test(ele.value)) {
+      ele.value = ele.value.replace(character, "");
+      Swal.fire("Characters are not allowed. Only numbers are allowed.");
+    }
+  });
+
+  const changeCountryHandler = (value) => {
+    // console.log('changeCountryhandle is '+JSON.stringify(value));
+    setCountryValue(value);
+  };
+
+  // 회원 정보 수정에 필요한 값들 조회
+  const getBuyerInfo = async () => {
+    const access_token = await GetCookie("ondaPcToken");
+    const result = await decodeTokenParameter(access_token);
+    // 화면에 노출되는 값들 세팅
+    // 회원명
+    setBuyerName(result.payload.name);
+    // 회사명
+    setCompanyName(result.payload.company_name);
+    // 연락처
+    setCompanyNumber(result.payload.tel);
+    // 이메일
+    setCompanyMail(result.payload.id);
+    // 비밀번호
+    setBuyerPassword(result.payload.password);
+    // 비밀번호 확인
+    setBuyerPasswordConfirm(result.payload.password);
+    // 국가 코드
+    setCountryValue(
+      countryOptions.find(
+        (option) => option.value === result.payload.country_code
+      )
+    );
+    // API POST 로 보낼때 값 세팅
+    data.member_id = result.payload.member_id;
+    data.buyer_name = result.payload.name;
+    data.company_name = result.payload.company_name;
+    data.phone = result.payload.tel;
+    data.email = result.payload.id;
+    data.buyer_password = result.payload.password;
+    data.buyer_password_confirm = result.payload.password;
+    data.buyer_password_origin = result.payload.password;
+  };
+
+  useEffect(() => {
+    getBuyerInfo();
+  }, []);
+
+  const sendEmail = async () => {
+    const axios = require("axios").default;
+
+    if (
+      data.buyer_name === undefined ||
+      data.buyer_name === "" ||
+      data.buyer_name === null
+    ) {
+      Swal.fire("Please enter your name.");
+      return;
+    }
+
+    if (
+      data.company_name === undefined ||
+      data.company_name === "" ||
+      data.company_name === null
+    ) {
+      Swal.fire("Please enter your company name.");
+      return;
+    }
+    if (data.phone === undefined || data.phone === "" || data.phone === null) {
+      Swal.fire("Please enter your contact information.");
+      return;
+    }
+    if (data.email === undefined || data.email === "" || data.email === null) {
+      Swal.fire("Please enter your email address.");
+      return;
+    }
+
+    if (
+      data.buyer_password === undefined ||
+      data.buyer_password === "" ||
+      data.buyer_password === null
+    ) {
+      Swal.fire("Please enter your password.");
+      return;
+    }
+
+    if (
+      data.buyer_password_confirm === undefined ||
+      data.buyer_password_confirm === "" ||
+      data.buyer_password_confirm === null
+    ) {
+      Swal.fire("Please check your password.");
+      return;
+    }
+
+    if (data.buyer_password !== data.buyer_password_confirm) {
+      Swal.fire("Passwords do not match.");
+      return;
+    }
+
+    // 국가 코드와 국가명 데이터 연동에 추가 (ISO 3166 표준)
+    data.country_code = countryValue.value; // 국가 코드값 EN
+    data.country_name = countryValue.label; // 국가명 United States
+    data.isHashed =
+      data.buyer_password_origin === data.buyer_password ? true : false;
+
+    try {
+      const res = await axios.post(
+        process.env.ONDA_API_URL + `/api/partner/modifyBuyerApplication`,
+        data,
+        {
+          headers: { Authorization: "Bearer " + (await GetCookie("token")) },
+        }
+      );
+      // 정상적으로 수정되면 쿠키값을 업데이트 한다.
+      if (res.data.status === 200) {
+        // 비밀번호가 변경되면 3번째 파라미터가 암호화가 되었느냐를 따지는 것인데
+        // 암호화가 되었다면 true 안되면 false 인데 (기본값은 false)
+        // data.buyer_password_origin 과 data.buyer_password가 다르면 false 같으면 true
+        const auth = await authLogin(
+          data.email.trim(),
+          data.buyer_password.trim(),
+          data.buyer_password_origin === data.buyer_password ? true : false
+        );
+        SetToken(auth.access_token);
+        Swal.fire("Profile has been updated successfully.");
+      } else {
+        Swal.fire("Failed to update profile");
+      }
+    } catch (e) {
+      Swal.fire("The registration has failed.");
+
+      console.log(e);
+    }
+  };
+
+  return (
+    <BaseLayout>
+      <Box className="register_page">
+        <Box
+          className="center sign"
+          backgroundColor="white"
+          display="block"
+          width="65%"
+          height="1050px"
+          maxWidth="980px"
+          margin="50px auto 0"
+        >
+          <Flex
+            color="white"
+            templateRows="repeat(2, 1fr)"
+            templateColumns="repeat(5, 1fr)"
+            gap={4}
+          >
+            <Box className="write-background" width="100%">
+              <Box className="write-text" fontWeight="bold">
+                Update Profile{" "}
+                <span
+                  style={{
+                    fontSize: "15px",
+                    display: "block",
+                    margin: "15px 0 25px",
+                    lineHeight: "1.5",
+                    fontWeight: "400",
+                  }}
+                >
+                  When you sign up as a buyer, you can request quotations
+                  immediately.
+                  <br />
+                  To become a seller, please apply for seller registration after
+                  signing up.
+                </span>
+              </Box>
+              <Box width="100%" mt="50px" className="register_form_bx">
+                <Input
+                  className="write-subject"
+                  placeholder="input your email"
+                  value={companyMail}
+                  onChange={handleCompanyMail}
+                  autoComplete="off" // 자동 완성 비활성화
+                  isDisabled
+                />
+                <Input
+                  className="write-subject"
+                  placeholder="input your name"
+                  value={buyerName}
+                  onChange={handleBuyerName}
+                />
+                <Input
+                  className="write-subject"
+                  placeholder="input your company name"
+                  value={companyName}
+                  onChange={handleCompanyName}
+                />
+                <Input
+                  className="write-subject"
+                  placeholder="input your phone number"
+                  onKeyUp={handleNumberCheck}
+                  value={companyNumber}
+                  onChange={handleCompanyNumber}
+                />
+
+                <Input
+                  type="password"
+                  className="write-subject"
+                  placeholder="input your password"
+                  value={buyerPassword}
+                  onChange={hanldeBuyerPassword}
+                  autoComplete="new-password" // 비밀번호 자동 완성 비활성화
+                />
+                <Input
+                  type="password"
+                  className="write-subject"
+                  placeholder="confirm your password"
+                  value={buyerPasswodConfirm}
+                  onChange={hanldeBuyerPasswordConfirm}
+                />
+                <div
+                  style={{
+                    display: "flex",
+                    color: "#333",
+                    fontSize: "15px",
+                    width: "90%",
+                    maxWidth: "400px",
+                    margin: "0 auto",
+                    alignItems: "center", // 중앙 정렬을 위해 추가
+                  }}
+                >
+                  <h3
+                    style={{
+                      fontSize: "15px;",
+                      display: "block",
+                      margin: "12px 62px 12px 0", // 오른쪽에 16px 마진 추가
+                    }}
+                  >
+                    Country
+                  </h3>
+                  <ReactSelect
+                    options={countryOptions}
+                    value={countryValue}
+                    onChange={changeCountryHandler}
+                    styles={customStyles}
+                  />
+                </div>
+              </Box>
+
+              <Button
+                display="block"
+                backgroundColor="#2D2E49  !important"
+                fontSize="20px"
+                maxWidth="400px"
+                height="50px"
+                className="write-register-btn"
+                onClick={() => sendEmail()}
+              >
+                Update Profile
+              </Button>
+            </Box>
+          </Flex>
+        </Box>
+        <Box className="bg_register"></Box>
+      </Box>
+    </BaseLayout>
+  );
+}

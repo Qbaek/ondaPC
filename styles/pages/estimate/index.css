@@ -1,0 +1,305 @@
+/* ======= estimate */
+.estimate_btn {
+  width: 30rem;
+  display: flex;
+  justify-content: space-around;
+}
+.estimate-request__info-box {
+  width: 100%;
+  height: 200px;
+  margin: 20px 0px;
+  background-color: #fcf8e3;
+  padding: 10px;
+  padding-left: 30px;
+  color: #8c6f3e;
+  border: 1px solid #f5e79e;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+.estimate-request__user-info {
+  width: 100%;
+  margin: 10px 0px;
+  margin-bottom: 50px;
+}
+.estimate-request__user-info__title {
+  font-weight: 600px;
+  font-size: 20px;
+}
+.estimate-request__user-info__input-box {
+  width: 100%;
+  height: 200px;
+  margin: 10px 0px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 20px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  color: #8c6f3e;
+}
+.estimate-request__input-container {
+  display: flex;
+  justify-content: space-around;
+}
+.estimate-request__input-container-box {
+  width: 400px;
+  display: flex;
+  justify-content: space-around;
+}
+.estimate-request__checkbox span {
+  border: 1px solid black;
+  margin-right: 5px;
+}
+
+.estimate-request__grid-box {
+  height: 250px !important;
+  overflow: scroll;
+}
+.estimate-request__btn-box {
+  margin: 20px 0px;
+  text-align: center;
+}
+.estimate-request__btn {
+  background-color: white !important;
+  border: 1px solid #ccc;
+  color: gray;
+  font-weight: 400;
+  height: 60px !important;
+}
+
+/* 견적내역 페이지 */
+.estimate-list__table_num {
+  text-align: center !important;
+  width: 80px;
+  font-size: 14px !important;
+}
+.estimate-list__table_es_name {
+  text-align: center !important;
+  width: 300px;
+  font-size: 14px !important;
+}
+.estimate-list__table_es_cnt {
+  text-align: center !important;
+  width: 100px;
+  font-size: 14px !important;
+}
+.estimate-list__table_price_cnt {
+  text-align: center !important;
+  width: 110px;
+  font-size: 14px !important;
+}
+.estimate-list__table_reg_date {
+  text-align: center !important;
+  width: 110px;
+  font-size: 14px !important;
+}
+.estimate-list__table_alarm_flag {
+  text-align: center !important;
+  width: 150px;
+  font-size: 14px !important;
+}
+.eastimate-list_nav {
+  width: 100%;
+  height: 50px;
+  background-color: #2d2e49;
+  position: fixed;
+  z-index: 10;
+}
+.eastimate-list_nav-box {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  height: 50px;
+  background-color: #2d2e49;
+  /* padding-left:3px; */
+  padding-top: 12px;
+  padding-left: 15px;
+  display: flex;
+  font-size: 16px;
+  font-family: var(--chakra-fontWeights-bold);
+}
+
+.eastimate-list_nav-box {
+  color: #fff;
+}
+
+.quotation_reply_detail {
+  margin: 0 auto !important;
+}
+
+.estimate-list__container {
+  width: 980px !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  /* margin-left:300px!important; */
+}
+/* === 견적 상세페이지 */
+
+.estimate-detail__body {
+  width: 90% !important;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  justify-items: center;
+}
+.estimate-detail__table {
+  width: 1000px !important;
+}
+.estimate-detail__table-box {
+  border: 1px solid #ddd;
+  height: 40px;
+}
+.estimate-detail__btn {
+  width: 100px !important;
+  height: 30px !important;
+  font-size: 15px !important;
+  font-weight: 600px !important;
+  border: 1px solid #ddd;
+}
+.estimate-detail__btn:hover,
+.estimate-detail__btn:visited,
+.estimate-detail__btn:focus {
+  width: 100px !important;
+  height: 30px !important;
+  font-size: 15px !important;
+  font-weight: 600px !important;
+  border: 1px solid #ddd !important;
+}
+.estimate-detail__btn-red {
+  background-color: var(--panda-main-color);
+  color: white;
+}
+.estimate-detail__btn-box {
+  margin-right: 750px;
+}
+
+.estimate_btn {
+  width: 30rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.estimate-select__base_container {
+  display: flex;
+  justify-content: center;
+}
+.estimate-request__table-option-box {
+  width: 1000px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.estimate-request__table-btn-box {
+  display: flex;
+  justify-content: space-around;
+  width: 180px;
+}
+
+/* quotation & order menu */
+.quotation-list_nav,
+.order-list_nav {
+  width: 100%;
+  height: 50px;
+  background-color: #fff;
+  border-bottom: 1px solid #eee;
+}
+.quotation-list_nav-box,
+.orderlist_nav-box {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  height: 50px;
+  background-color: #fff;
+  color: #2d2e49;
+  /* padding-left:3px; */
+  padding-top: 12px;
+  padding-left: 15px;
+  display: flex;
+  font-size: 16px;
+  font-family: var(--chakra-fontWeights-bold);
+}
+
+.quotation-list_nav-box,
+.orderlist_nav-box {
+  color: #2d2e49;
+  border-bottom: 1px solid #eee;
+}
+
+#quotation_reply_list .quotation-list_nav-box p:first-child a,
+#order-list-admin .orderlist_nav-box p:first-child a {
+  font-weight: bold;
+}
+
+#quotation_conditions .quotation-list_nav-box p:nth-of-type(2),
+#release-list-admin .orderlist_nav-box p:nth-of-type(2),
+a a {
+  font-weight: bold;
+}
+
+#purchase-list-admin .orderlist_nav-box p:nth-of-type(3) a {
+  font-weight: bold;
+}
+
+/* 기본 및 tablet 가로 */
+@media (max-width: 1024px) {
+}
+
+/* tablet 세로 */
+@media (max-width: 768px) {
+  .eastimate-list_nav {
+    background-color: #fff;
+    height: 40px;
+  }
+
+  .order-list_nav {
+    border-bottom: none;
+  }
+  .eastimate-list_nav-box,
+  .quotation-list_nav-box,
+  .orderlist_nav-box {
+    background-color: #fff;
+    color: #222;
+    width: 100%;
+    padding-left: 0;
+    padding-top: 0;
+    border-bottom: 1px solid #eee;
+    height: 40px;
+    padding: 12px 0;
+  }
+  .eastimate-list_nav-box p,
+  .quotation-list_nav-box p,
+  .orderlist_nav-box p {
+    display: inline-block;
+    text-align: center;
+    width: 50%;
+    margin-right: unset;
+  }
+
+  .quotation-list_nav {
+    border-bottom: none;
+  }
+  .quotation-list_nav-box {
+    border-bottom: none;
+    margin: 0 auto;
+    /* background-color: #2D2E49; */
+    border-bottom: 1px solid #eee;
+  }
+  .quotation-list_nav-box p {
+    color: #222;
+  }
+}
+
+/* 모바일  */
+@media (max-width: 480px) {
+}
+
+/* 모바일(구) */
+@media (max-width: 370px) {
+}

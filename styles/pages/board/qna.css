@@ -1,0 +1,45 @@
+
+.qna-table {
+  border-top: 1px solid black;
+}
+.qna-title,
+.qna-title_list {
+  font-size: 12px !important;
+  width: auto;
+  text-align: center !important;
+}
+.qna-title_list {
+  text-align: left !important;
+}
+.qna-date {
+  font-size: 12px !important;
+  width: 110px;
+  text-align: center !important;
+}
+.qna-status {
+  font-size: 12px !important;
+  width: 100px;
+  text-align: center !important;
+}
+.qna-status-box {
+  width: 80px;
+  height: 30px;
+
+  color: gray;
+  background-color: white;
+  border: 1px solid black;
+  border-radius: 4px;
+  font-weight: var(--chakra-fontWeights-semibold);
+}
+.search-input-box{
+  position:relative;
+  color:black;
+}
+.search-input__search-icon{
+  position:absolute;
+  right:200px;
+  font-size:20px!important;
+  color:var(--panda-main-color);
+  cursor:pointer;
+  z-index: 8;
+}

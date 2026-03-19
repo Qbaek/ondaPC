@@ -1,0 +1,47 @@
+.service-body {
+  display: flex;
+  flex-direction: column;
+  padding: 0 40px;
+  margin-bottom: 30px;
+}
+.service-title {
+  margin: 5rem 0;
+}
+.service-box {
+  width: 100%;
+  margin-bottom: 20px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-content: flex-start;
+}
+.service-box-title {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.service-box-content {
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+#policy > div > div {
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+#policy > div > div h1 {
+  font-size: 50px;
+  margin: 20px 0 30px;
+  font-weight: 700;
+}
+
+#policy > div > div .service-box-title {
+  font-weight: 400;
+  line-height: 1.85rem;
+  font-size: 15px;
+}
+
+#policy > div > div h2 {
+  font-size: 25px;
+  font-weight: 600;
+}
